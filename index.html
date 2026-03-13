@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduConnect. Online Tutor Management System</title>
+<meta name="description" content="Kenya EduConnect - MT. Kenya University">
+<meta name="author" content="Agnes Wanjiku">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div id="landing" class="view active">
+  <nav class="landing-nav">
+    <div class="logo">Edu<span>Connect</span></div>
+    <ul>
+      <li><a href="#portal">Find Tutors</a></li>
+      <li><a href="#">Subjects</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="showView('student-dash')">Sign In</button>
+      <button class="btn btn-primary" onclick="showView('student-dash')">Get Started</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Online Tutor Management System</div>
+      <h1>Connect with <em>Verified</em> Tutors. Learn Smarter.</h1>
+      <p class="hero-desc">A centralized platform for students, tutors, and administrators. Book sessions, track progress, and pay securely via M-Pesa.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" style="padding:0.8rem 2rem;font-size:0.95rem;" onclick="showView('student-dash')">Student Portal</button>
+        <button class="btn btn-ghost" style="padding:0.8rem 2rem;font-size:0.95rem;" onclick="showView('tutor-dash')">Tutor Portal</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <h3>Find a Tutor</h3>
+      <div class="search-row">
+        <input type="text" id="heroSearch" placeholder="Subject or tutor name..."/>
+        <select id="heroLevel">
+          <option value="">All Levels</option>
+          <option>Primary</option>
+          <option>Secondary</option>
+          <option>University</option>
+        </select>
+        <button onclick="filterHero()">Search</button>
+      </div>
+      <div class="mini-tutor-list" id="heroList"></div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><strong>3+</strong><span>Verified Tutors</span></div>
+    <div class="stat-item"><strong>20+</strong><span>Sessions Booked</span></div>
+    <div class="stat-item"><strong>4.8</strong><span>Average Rating</span></div>
+    <div class="stat-item"><strong>M-Pesa</strong><span>Secure Payments</span></div>
+  </div>
+
+  <div class="features-section">
+    <div class="section-header" id="how-it-works">
+      <h2>Everything in One Place</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Verified Tutors</h3>
+        <p>Every tutor goes through strict qualification checks before being approved on the platform.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Smart Scheduling</h3>
+        <p>View tutor availability in real-time and book sessions that align with your timetable.</p>
+      </div>
+      <div class="feature-card">
+        <h3>In-App Messaging</h3>
+        <p>Communicate directly with tutors, share notes, and get answers before each session.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Progress Tracking</h3>
+        <p>Real-time dashboards that display academic performance, attendance, and session history.</p>
+      </div>
+      <div class="feature-card">
+        <h3>M-Pesa Integration</h3>
+        <p>Pay for sessions securely and instantly via M-Pesa — no foreign cards needed.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Admin Controls</h3>
+        <p>Administrators monitor sessions, manage users, resolve disputes, and generate reports.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="roles-section">
+    <div class="section-header" id="portal">
+      <div class="eyebrow">Access Your Portal</div>
+      <h2>Choose Your Role</h2>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card student" onclick="showView('student-dash')">
+        <div class="role-label">Portal</div>
+        <h3>Student</h3>
+        <p>Find tutors, book sessions, track your progress, and pay securely from one dashboard.</p>
+        <div class="role-link">Enter Student Portal</div>
+      </div>
+      <div class="role-card tutor" onclick="showView('tutor-dash')">
+        <div class="role-label">Portal</div>
+        <h3>Tutor</h3>
+        <p>Manage your schedule, track earnings, communicate with students, and grow your reach.</p>
+        <div class="role-link">Enter Tutor Portal</div>
+      </div>
+      <div class="role-card admin" onclick="showView('admin-dash')">
+        <div class="role-label">Portal</div>
+        <h3>Admin</h3>
+        <p>Oversee all platform activity, approve tutors, resolve disputes, and generate reports.</p>
+        <div class="role-link">Enter Admin Portal</div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="background:var(--dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.8rem;">
+    <span style="color:white;font-weight:600;">EduConnect</span>, Online Tutor Management System &nbsp;·&nbsp; Mount Kenya University &nbsp;·&nbsp; DIT/2024/35500
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ STUDENT DASH ═══ -->
+<div id="student-dash" class="view">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Edu<span>Connect</span></div>
+      <div class="sidebar-role">Student Portal</div>
+      <div class="sidebar-section">Main</div>
+      <div class="sidebar-item active" onclick="setActive(this,'student-overview')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'student-tutors')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Find Tutors
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'student-sessions')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        My Sessions
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'student-progress')">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Progress
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'student-messages')">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </div>
+      <div class="sidebar-section">Account</div>
+      <div class="sidebar-item" onclick="setActive(this,'student-payments')">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Payments
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'student-profile')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </div>
+      <div class="sidebar-bottom">
+        <div class="user-pill">
+          <div class="avatar" style="background:#0f766e;font-size:0.75rem;">MW</div>
+          <div class="user-pill-info">
+            <div class="name">George</div>
+            <div class="role-tag">Student</div>
+          </div>
+        </div>
+        <button class="signout-btn" onclick="showView('landing')">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-topbar">
+        <div class="topbar-title" id="student-page-title">Overview</div>
+        <div class="topbar-right">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></button>
+          <div class="avatar" style="background:#0f766e;">MW</div>
+        </div>
+      </div>
+      <div class="dash-content">
+
+        <!-- OVERVIEW -->
+        <div class="tab-content active" id="student-overview">
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label">Sessions Completed</div>
+              <div class="kpi-value">14</div>
+              <div class="kpi-change up">+3 this month</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" style="width:70%"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Upcoming Sessions</div>
+              <div class="kpi-value">3</div>
+              <div class="kpi-change up">Next: Tomorrow 10am</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" style="width:40%;background:#3b82f6"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Tutors</div>
+              <div class="kpi-value">2</div>
+              <div class="kpi-change up">Maths &amp; Biology</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" style="width:50%;background:#7c3aed"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Spent (KSh)</div>
+              <div class="kpi-value">8,400</div>
+              <div class="kpi-change down">-500 vs last month</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" style="width:60%;background:#b45309"></div></div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Monthly Sessions</div>
+                <button class="panel-action">View All</button>
+              </div>
+              <div class="panel-body">
+                <div class="chart-area" id="stu-chart"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Today's Schedule</div>
+                <button class="panel-action">Full Calendar</button>
+              </div>
+              <div class="panel-body">
+                <div class="schedule-list">
+                  <div class="schedule-item">
+                    <div class="sch-time">08:00 AM</div>
+                    <div class="sch-card">
+                      <div class="sch-title">Mathematics — Agnes Wanjiku</div>
+                      <div class="sch-meta">Algebra II · 1 hour · Online</div>
+                    </div>
+                  </div>
+                  <div class="schedule-item">
+                    <div class="sch-time">02:00 PM</div>
+                    <div class="sch-card blue">
+                      <div class="sch-title">Biology — Faith Muthoni</div>
+                      <div class="sch-meta">Cell Division · 1 hour · In-Person</div>
+                    </div>
+                  </div>
+                  <div class="schedule-item">
+                    <div class="sch-time">05:00 PM</div>
+                    <div class="sch-card amber">
+                      <div class="sch-title">English — Amina Hassan</div>
+                      <div class="sch-meta">Essay Writing · 45 min · Online</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Subject Progress</div>
+              </div>
+              <div class="panel-body">
+                <div class="progress-row">
+                  <div class="progress-item">
+                    <div class="progress-label"><span>Mathematics</span><span>78%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width:78%"></div></div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-label"><span>Biology</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill blue" style="width:65%"></div></div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-label"><span>English</span><span>88%</span></div>
+                    <div class="progress-track"><div class="progress-fill amber" style="width:88%"></div></div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-label"><span>Chemistry</span><span>52%</span></div>
+                    <div class="progress-track"><div class="progress-fill purple" style="width:52%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Recent Messages</div>
+                <button class="panel-action">View All</button>
+              </div>
+              <div class="panel-body">
+                <div class="msg-list">
+                  <div class="msg-item unread">
+                    <div class="avatar" style="background:#0f766e;width:34px;height:34px;font-size:0.7rem;flex-shrink:0;">JO</div>
+                    <div style="flex:1;min-width:0;">
+                      <div class="msg-name">Agnes Wanjiku</div>
+                      <div class="msg-preview">Please review the exercises I sent before tomorrow...</div>
+                    </div>
+                    <div class="msg-time">2h ago</div>
+                    <div class="msg-unread-dot"></div>
+                  </div>
+                  <div class="msg-item unread">
+                    <div class="avatar" style="background:#7c3aed;width:34px;height:34px;font-size:0.7rem;flex-shrink:0;">FM</div>
+                    <div style="flex:1;min-width:0;">
+                      <div class="msg-name">Faith Muthoni</div>
+                      <div class="msg-preview">Session confirmed for Wednesday 2PM</div>
+                    </div>
+                    <div class="msg-time">5h ago</div>
+                    <div class="msg-unread-dot"></div>
+                  </div>
+                  <div class="msg-item">
+                    <div class="avatar" style="background:#b45309;width:34px;height:34px;font-size:0.7rem;flex-shrink:0;">AH</div>
+                    <div style="flex:1;min-width:0;">
+                      <div class="msg-name">Amina Hassan</div>
+                      <div class="msg-preview">Great work on your last essay! Keep it up.</div>
+                    </div>
+                    <div class="msg-time">1d ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIND TUTORS -->
+        <div class="tab-content" id="student-tutors">
+          <div style="display:flex;gap:0.8rem;margin-bottom:1.4rem;flex-wrap:wrap;">
+            <input type="text" id="stuSearch" placeholder="Search subject or tutor..." style="flex:1;min-width:180px;padding:0.65rem 1rem;border:1.5px solid var(--line);border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.875rem;outline:none;" oninput="filterStuTutors()"/>
+            <select id="stuLevel" style="padding:0.65rem 1rem;border:1.5px solid var(--line);border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.875rem;outline:none;background:white;" onchange="filterStuTutors()">
+              <option value="">All Levels</option>
+              <option>Primary</option>
+              <option>Secondary</option>
+              <option>University</option>
+            </select>
+          </div>
+          <div id="stuTutorGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;"></div>
+        </div>
+
+        <!-- SESSIONS -->
+        <div class="tab-content" id="student-sessions">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;">
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.3rem;">Manage</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;">My Sessions</div>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('book-modal')" style="font-size:0.85rem;">Book New Session</button>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">All Sessions</div>
+              <div style="display:flex;gap:0.5rem;">
+                <span class="pill pill-green">Confirmed: 3</span>
+                <span class="pill pill-yellow">Pending: 1</span>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Tutor</th><th>Subject</th><th>Date &amp; Time</th><th>Duration</th><th>Mode</th><th>Status</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#0f766e;width:30px;height:30px;font-size:0.7rem;">JO</div>Agnes Wanjiku</div></td><td>Mathematics</td><td>14 Mar 2026, 08:00</td><td>1 hr</td><td>Online</td><td><span class="pill pill-green">Confirmed</span></td><td>KSh 500</td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#7c3aed;width:30px;height:30px;font-size:0.7rem;">FM</div>Faith Muthoni</div></td><td>Biology</td><td>14 Mar 2026, 14:00</td><td>1 hr</td><td>In-Person</td><td><span class="pill pill-green">Confirmed</span></td><td>KSh 700</td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#b45309;width:30px;height:30px;font-size:0.7rem;">AH</div>Amina Hassan</div></td><td>English</td><td>15 Mar 2026, 17:00</td><td>45 min</td><td>Online</td><td><span class="pill pill-yellow">Pending</span></td><td>KSh 400</td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#059669;width:30px;height:30px;font-size:0.7rem;">BK</div>Brian Kamau</div></td><td>Chemistry</td><td>10 Mar 2026, 10:00</td><td>1 hr</td><td>Online</td><td><span class="pill pill-gray">Completed</span></td><td>KSh 750</td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#0f766e;width:30px;height:30px;font-size:0.7rem;">JO</div>Agnes Wanjiku</div></td><td>Mathematics</td><td>08 Mar 2026, 08:00</td><td>1 hr</td><td>Online</td><td><span class="pill pill-gray">Completed</span></td><td>KSh 500</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="tab-content" id="student-progress">
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label">Overall Score</div>
+              <div class="kpi-value">76%</div>
+              <div class="kpi-change up">+4% this month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Assignments Done</div>
+              <div class="kpi-value">22</div>
+              <div class="kpi-change up">+5 this week</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Attendance Rate</div>
+              <div class="kpi-value">93%</div>
+              <div class="kpi-change up">Excellent</div>
+            </div>
+          </div>
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Subject Performance</div></div>
+              <div class="panel-body">
+                <div class="progress-row">
+                  <div class="progress-item"><div class="progress-label"><span>Mathematics</span><span>78%</span></div><div class="progress-track"><div class="progress-fill" style="width:78%"></div></div></div>
+                  <div class="progress-item"><div class="progress-label"><span>Biology</span><span>65%</span></div><div class="progress-track"><div class="progress-fill blue" style="width:65%"></div></div></div>
+                  <div class="progress-item"><div class="progress-label"><span>English</span><span>88%</span></div><div class="progress-track"><div class="progress-fill amber" style="width:88%"></div></div></div>
+                  <div class="progress-item"><div class="progress-label"><span>Chemistry</span><span>52%</span></div><div class="progress-track"><div class="progress-fill purple" style="width:52%"></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Tutor Feedback</div></div>
+              <div class="panel-body">
+                <div style="display:flex;flex-direction:column;gap:1rem;">
+                  <div style="border:1px solid var(--line);border-radius:8px;padding:1rem;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span style="font-size:0.85rem;font-weight:700;">Agnes Wanjiku</span><span style="font-size:0.75rem;color:var(--muted);">13 Mar</span></div>
+                    <p style="font-size:0.82rem;color:var(--slate);line-height:1.6;">"Mary is making excellent progress in Algebra. Recommend focusing more on quadratic equations this week."</p>
+                    <div class="rating-stars" style="margin-top:0.4rem;font-size:0.82rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  </div>
+                  <div style="border:1px solid var(--line);border-radius:8px;padding:1rem;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span style="font-size:0.85rem;font-weight:700;">Faith Muthoni</span><span style="font-size:0.75rem;color:var(--muted);">10 Mar</span></div>
+                    <p style="font-size:0.82rem;color:var(--slate);line-height:1.6;">"Needs to review Chapter 4 on Cell Division. Attendance and participation are great!"</p>
+                    <div class="rating-stars" style="margin-top:0.4rem;font-size:0.82rem;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="tab-content" id="student-messages">
+          <div class="panel" style="max-width:700px;">
+            <div class="panel-header"><div class="panel-title">Inbox</div><button class="panel-action">New Message</button></div>
+            <div class="panel-body" style="padding:0 1.6rem;">
+              <div class="msg-list">
+                <div class="msg-item unread"><div class="avatar" style="background:#0f766e;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">JO</div><div style="flex:1;min-width:0;"><div class="msg-name">Agnes Wanjiku</div><div class="msg-preview">Please review the algebra exercises I shared before our session tomorrow morning.</div></div><div class="msg-time">2h ago</div><div class="msg-unread-dot"></div></div>
+                <div class="msg-item unread"><div class="avatar" style="background:#7c3aed;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">FM</div><div style="flex:1;min-width:0;"><div class="msg-name">Faith Muthoni</div><div class="msg-preview">Your session for Wednesday 2PM has been confirmed. See you then!</div></div><div class="msg-time">5h ago</div><div class="msg-unread-dot"></div></div>
+                <div class="msg-item"><div class="avatar" style="background:#b45309;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">AH</div><div style="flex:1;min-width:0;"><div class="msg-name">Amina Hassan</div><div class="msg-preview">Great work on your last essay! Your argumentative structure has really improved.</div></div><div class="msg-time">1d ago</div></div>
+                <div class="msg-item"><div class="avatar" style="background:#1e3a5f;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">SU</div><div style="flex:1;min-width:0;"><div class="msg-name">Support Team</div><div class="msg-preview">Your M-Pesa payment of KSh 700 for Feb 28 session was received.</div></div><div class="msg-time">3d ago</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div class="tab-content" id="student-payments">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Total Paid</div><div class="kpi-value">8,400</div><div class="kpi-change" style="color:var(--muted);">KSh this term</div></div>
+            <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-value">400</div><div class="kpi-change" style="color:var(--muted);">1 session</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Payment History</div></div>
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Tutor</th><th>Subject</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>14 Mar 2026</td><td>Agnes Wanjiku</td><td>Mathematics</td><td>M-Pesa</td><td>KSh 500</td><td><span class="pill pill-green">Paid</span></td></tr>
+                <tr><td>14 Mar 2026</td><td>Faith Muthoni</td><td>Biology</td><td>M-Pesa</td><td>KSh 700</td><td><span class="pill pill-green">Paid</span></td></tr>
+                <tr><td>15 Mar 2026</td><td>Amina Hassan</td><td>English</td><td>M-Pesa</td><td>KSh 400</td><td><span class="pill pill-yellow">Pending</span></td></tr>
+                <tr><td>10 Mar 2026</td><td>Brian Kamau</td><td>Chemistry</td><td>M-Pesa</td><td>KSh 750</td><td><span class="pill pill-green">Paid</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="tab-content" id="student-profile">
+          <div class="panel" style="max-width:600px;">
+            <div class="panel-header"><div class="panel-title">My Profile</div><button class="panel-action" onclick="showToast('Profile saved')">Save Changes</button></div>
+            <div class="panel-body">
+              <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line);">
+                <div class="avatar" style="background:#0f766e;width:60px;height:60px;font-size:1.1rem;">MW</div>
+                <div><div style="font-weight:700;font-size:1rem;">George</div><div style="font-size:0.8rem;color:var(--muted);">DIT/2024/35500 · Student</div></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Full Name</label><input type="text" value="George"/></div>
+                <div class="form-group"><label>Registration No.</label><input type="text" value="DIT/2024/35500"/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Email</label><input type="email" value="dit202435500@mylife.mku.ac.ke"/></div>
+                <div class="form-group"><label>Phone (M-Pesa)</label><input type="tel" value="0712 345 678"/></div>
+              </div>
+              <div class="form-group"><label>Level of Study</label><select><option>Diploma</option><option>Degree</option><option>Secondary</option></select></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ TUTOR DASH ═══ -->
+<div id="tutor-dash" class="view">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Edu<span>Connect</span></div>
+      <div class="sidebar-role">Tutor Portal</div>
+      <div class="sidebar-section">Main</div>
+      <div class="sidebar-item active" onclick="setActive(this,'tutor-overview')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'tutor-students')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        My Students
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'tutor-schedule')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Schedule
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'tutor-messages')">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </div>
+      <div class="sidebar-section">Finance</div>
+      <div class="sidebar-item" onclick="setActive(this,'tutor-earnings')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Earnings
+      </div>
+      <div class="sidebar-section">Account</div>
+      <div class="sidebar-item" onclick="setActive(this,'tutor-profile')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </div>
+      <div class="sidebar-bottom">
+        <div class="user-pill">
+          <div class="avatar" style="background:#1e3a5f;font-size:0.75rem;">JO</div>
+          <div class="user-pill-info">
+            <div class="name">Agnes Wanjiku</div>
+            <div class="role-tag">Tutor — Mathematics</div>
+          </div>
+        </div>
+        <button class="signout-btn" onclick="showView('landing')">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-topbar">
+        <div class="topbar-title" id="tutor-page-title">Overview</div>
+        <div class="topbar-right">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></button>
+          <div class="avatar" style="background:#1e3a5f;">JO</div>
+        </div>
+      </div>
+      <div class="dash-content">
+
+        <!-- OVERVIEW -->
+        <div class="tab-content active" id="tutor-overview">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Active Students</div><div class="kpi-value">18</div><div class="kpi-change up">+2 this week</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:75%"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Sessions This Month</div><div class="kpi-value">47</div><div class="kpi-change up">+8 vs last month</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:80%;background:#3b82f6"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Monthly Earnings</div><div class="kpi-value">23,500</div><div class="kpi-change up">KSh +3,000</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:65%;background:#16a34a"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Avg. Rating</div><div class="kpi-value">4.9</div><div class="kpi-change up">312 reviews</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:98%;background:#b45309"></div></div></div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Earnings Overview</div><button class="panel-action">Details</button></div>
+              <div class="panel-body">
+                <div class="chart-area" id="tutor-chart"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Today's Sessions</div></div>
+              <div class="panel-body">
+                <div class="schedule-list">
+                  <div class="schedule-item"><div class="sch-time">07:00 AM</div><div class="sch-card"><div class="sch-title">George</div><div class="sch-meta">Algebra II · 1 hour · Online</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">10:00 AM</div><div class="sch-card blue"><div class="sch-title">Kevin Njoroge</div><div class="sch-meta">Calculus I · 1 hour · In-Person</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">03:00 PM</div><div class="sch-card amber"><div class="sch-title">Grace Wairimu</div><div class="sch-meta">Statistics · 45 min · Online</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Pending Session Requests</div><button class="panel-action">View All</button></div>
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Subject</th><th>Requested Date</th><th>Mode</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#0f766e;width:30px;height:30px;font-size:0.7rem;">NW</div>Njoroge Waweru</div></td><td>Algebra III</td><td>16 Mar 2026, 09:00</td><td>Online</td><td><button class="btn btn-primary" style="padding:0.3rem 0.9rem;font-size:0.75rem;margin-right:0.4rem;" onclick="showToast('Session accepted')">Accept</button><button class="btn btn-ghost" style="padding:0.3rem 0.9rem;font-size:0.75rem;color:var(--red);border-color:var(--red);" onclick="showToast('Session declined')">Decline</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#7c3aed;width:30px;height:30px;font-size:0.7rem;">PA</div>Purity Achieng</div></td><td>Trigonometry</td><td>17 Mar 2026, 14:00</td><td>In-Person</td><td><button class="btn btn-primary" style="padding:0.3rem 0.9rem;font-size:0.75rem;margin-right:0.4rem;" onclick="showToast('Session accepted')">Accept</button><button class="btn btn-ghost" style="padding:0.3rem 0.9rem;font-size:0.75rem;color:var(--red);border-color:var(--red);" onclick="showToast('Session declined')">Decline</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- STUDENTS -->
+        <div class="tab-content" id="tutor-students">
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">My Students (18)</div></div>
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Sessions</th><th>Last Session</th><th>Progress</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#0f766e;width:30px;height:30px;font-size:0.7rem;">MW</div>George</div></td><td>14</td><td>13 Mar 2026</td><td><div style="display:flex;align-items:center;gap:0.5rem;"><div class="progress-track" style="width:80px;"><div class="progress-fill" style="width:78%"></div></div><span style="font-size:0.75rem;font-weight:600;">78%</span></div></td><td><span class="pill pill-green">Active</span></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#1e3a5f;width:30px;height:30px;font-size:0.7rem;">KN</div>Kevin Njoroge</div></td><td>9</td><td>12 Mar 2026</td><td><div style="display:flex;align-items:center;gap:0.5rem;"><div class="progress-track" style="width:80px;"><div class="progress-fill" style="width:62%"></div></div><span style="font-size:0.75rem;font-weight:600;">62%</span></div></td><td><span class="pill pill-green">Active</span></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#b45309;width:30px;height:30px;font-size:0.7rem;">GW</div>Grace Wairimu</div></td><td>6</td><td>10 Mar 2026</td><td><div style="display:flex;align-items:center;gap:0.5rem;"><div class="progress-track" style="width:80px;"><div class="progress-fill" style="width:45%"></div></div><span style="font-size:0.75rem;font-weight:600;">45%</span></div></td><td><span class="pill pill-yellow">Needs Attention</span></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#dc2626;width:30px;height:30px;font-size:0.7rem;">AO</div>Alex Otieno</div></td><td>11</td><td>11 Mar 2026</td><td><div style="display:flex;align-items:center;gap:0.5rem;"><div class="progress-track" style="width:80px;"><div class="progress-fill" style="width:85%"></div></div><span style="font-size:0.75rem;font-weight:600;">85%</span></div></td><td><span class="pill pill-green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SCHEDULE -->
+        <div class="tab-content" id="tutor-schedule">
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Weekly Schedule</div><button class="panel-action" onclick="openModal('avail-modal')">Set Availability</button></div>
+              <div class="panel-body">
+                <div class="schedule-list">
+                  <div class="schedule-item"><div class="sch-time">Mon 08AM</div><div class="sch-card"><div class="sch-title">George — Algebra II</div><div class="sch-meta">1 hr · Online</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">Mon 10AM</div><div class="sch-card blue"><div class="sch-title">Kevin Njoroge — Calculus I</div><div class="sch-meta">1 hr · In-Person</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">Tue 09AM</div><div class="sch-card purple"><div class="sch-title">Alex Otieno — Statistics</div><div class="sch-meta">45 min · Online</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">Wed 02PM</div><div class="sch-card amber"><div class="sch-title">Grace Wairimu — Geometry</div><div class="sch-meta">1 hr · In-Person</div></div></div>
+                  <div class="schedule-item"><div class="sch-time">Thu 11AM</div><div class="sch-card"><div class="sch-title">George — Quadratics</div><div class="sch-meta">1 hr · Online</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Calendar</div></div>
+              <div class="panel-body">
+                <div class="mini-cal" id="tutorCal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="tab-content" id="tutor-messages">
+          <div class="panel" style="max-width:700px;">
+            <div class="panel-header"><div class="panel-title">Inbox</div></div>
+            <div class="panel-body" style="padding:0 1.6rem;">
+              <div class="msg-list">
+                <div class="msg-item unread"><div class="avatar" style="background:#0f766e;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">MW</div><div style="flex:1;min-width:0;"><div class="msg-name">George</div><div class="msg-preview">Thank you for the notes! Can we move Thursday's session to 9AM?</div></div><div class="msg-time">1h ago</div><div class="msg-unread-dot"></div></div>
+                <div class="msg-item unread"><div class="avatar" style="background:#1e3a5f;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">KN</div><div style="flex:1;min-width:0;"><div class="msg-name">Kevin Njoroge</div><div class="msg-preview">I need help with integration by parts. Can you send resources?</div></div><div class="msg-time">3h ago</div><div class="msg-unread-dot"></div></div>
+                <div class="msg-item"><div class="avatar" style="background:#1c1917;width:38px;height:38px;font-size:0.75rem;flex-shrink:0;">AD</div><div style="flex:1;min-width:0;"><div class="msg-name">Admin</div><div class="msg-preview">Your profile has been re-verified. All documents are up to date.</div></div><div class="msg-time">2d ago</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EARNINGS -->
+        <div class="tab-content" id="tutor-earnings">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">This Month</div><div class="kpi-value">23,500</div><div class="kpi-change up">KSh +3,000 vs last</div></div>
+            <div class="kpi-card"><div class="kpi-label">Pending Payout</div><div class="kpi-value">4,200</div><div class="kpi-change" style="color:var(--muted);">6 sessions unpaid</div></div>
+            <div class="kpi-card"><div class="kpi-label">Total (All Time)</div><div class="kpi-value">156,000</div><div class="kpi-change up">KSh</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Payment Records</div></div>
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Student</th><th>Sessions</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>13 Mar 2026</td><td>George</td><td>2 sessions</td><td>KSh 1,000</td><td><span class="pill pill-green">Received</span></td></tr>
+                <tr><td>12 Mar 2026</td><td>Kevin Njoroge</td><td>1 session</td><td>KSh 500</td><td><span class="pill pill-green">Received</span></td></tr>
+                <tr><td>11 Mar 2026</td><td>Alex Otieno</td><td>1 session</td><td>KSh 500</td><td><span class="pill pill-yellow">Pending</span></td></tr>
+                <tr><td>10 Mar 2026</td><td>Grace Wairimu</td><td>1 session</td><td>KSh 500</td><td><span class="pill pill-yellow">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TUTOR PROFILE -->
+        <div class="tab-content" id="tutor-profile">
+          <div class="panel" style="max-width:620px;">
+            <div class="panel-header"><div class="panel-title">Tutor Profile</div><button class="panel-action" onclick="showToast('Profile saved')">Save Changes</button></div>
+            <div class="panel-body">
+              <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line);">
+                <div class="avatar" style="background:#1e3a5f;width:60px;height:60px;font-size:1.1rem;">JO</div>
+                <div>
+                  <div style="font-weight:700;font-size:1rem;">Agnes Wanjiku</div>
+                  <div style="font-size:0.8rem;color:var(--muted);">Mathematics Tutor · 4.9 Rating · 312 sessions</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Full Name</label><input type="text" value="Agnes Wanjiku"/></div>
+                <div class="form-group"><label>Subject</label><input type="text" value="Mathematics"/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Email</label><input type="email" value="jodhiambo@tutors.edu.ke"/></div>
+                <div class="form-group"><label>Phone (M-Pesa)</label><input type="tel" value="0722 111 000"/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Rate (KSh/hr)</label><input type="number" value="500"/></div>
+                <div class="form-group"><label>Level</label><select><option>Secondary</option><option>Primary</option><option>University</option></select></div>
+              </div>
+              <div class="form-group"><label>Bio</label><textarea rows="3">Experienced mathematics tutor with 5+ years teaching secondary and university students. Specializes in Algebra, Calculus, and Statistics.</textarea></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ ADMIN DASH ═══ -->
+<div id="admin-dash" class="view">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Edu<span>Connect</span></div>
+      <div class="sidebar-role">Admin Portal</div>
+      <div class="sidebar-section">Main</div>
+      <div class="sidebar-item active" onclick="setActive(this,'admin-overview')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-users')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Users
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-tutors')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Tutors
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-sessions')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Sessions
+      </div>
+      <div class="sidebar-section">Finance</div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-payments')">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Payments
+      </div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-reports')">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Reports
+      </div>
+      <div class="sidebar-section">System</div>
+      <div class="sidebar-item" onclick="setActive(this,'admin-disputes')">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Disputes
+      </div>
+      <div class="sidebar-bottom">
+        <div class="user-pill">
+          <div class="avatar" style="background:#1c1917;font-size:0.75rem;">CK</div>
+          <div class="user-pill-info">
+            <div class="name">Christine Kiboori</div>
+            <div class="role-tag">System Administrator</div>
+          </div>
+        </div>
+        <button class="signout-btn" onclick="showView('landing')">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="dash-topbar">
+        <div class="topbar-title" id="admin-page-title">Overview</div>
+        <div class="topbar-right">
+          <button class="notif-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></button>
+          <div class="avatar" style="background:#1c1917;">CK</div>
+        </div>
+      </div>
+      <div class="dash-content">
+
+        <!-- OVERVIEW -->
+        <div class="tab-content active" id="admin-overview">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Total Students</div><div class="kpi-value">1,042</div><div class="kpi-change up">+24 this month</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:82%"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Active Tutors</div><div class="kpi-value">86</div><div class="kpi-change up">+3 approved</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:70%;background:#3b82f6"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Sessions This Month</div><div class="kpi-value">2,314</div><div class="kpi-change up">+11%</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:88%;background:#16a34a"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Revenue (KSh)</div><div class="kpi-value">1.2M</div><div class="kpi-change up">+18% MoM</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:75%;background:#b45309"></div></div></div>
+            <div class="kpi-card"><div class="kpi-label">Open Disputes</div><div class="kpi-value">4</div><div class="kpi-change down">2 unresolved</div><div class="kpi-bar"><div class="kpi-bar-fill" style="width:20%;background:#dc2626"></div></div></div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Platform Activity (Sessions/Month)</div></div>
+              <div class="panel-body">
+                <div class="chart-area" id="admin-chart"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Pending Tutor Approvals</div><button class="panel-action" onclick="setActive(document.querySelector('#admin-dash .sidebar-item:nth-child(5)'),'admin-tutors')">View All</button></div>
+              <div class="panel-body" style="padding:0.8rem 1.2rem;">
+                <div style="display:flex;flex-direction:column;gap:0.7rem;">
+                  <div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid var(--line);border-radius:8px;">
+                    <div class="avatar" style="background:#059669;width:36px;height:36px;font-size:0.75rem;">BK</div>
+                    <div style="flex:1;"><div style="font-weight:600;font-size:0.85rem;">Brian Kamau</div><div style="font-size:0.75rem;color:var(--muted);">Chemistry · University Level</div></div>
+                    <button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Tutor approved')">Approve</button>
+                    <button style="padding:0.3rem 0.6rem;font-size:0.75rem;background:transparent;border:1px solid var(--line);border-radius:5px;cursor:pointer;color:var(--red);" onclick="showToast('Tutor rejected')">Reject</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid var(--line);border-radius:8px;">
+                    <div class="avatar" style="background:#7c3aed;width:36px;height:36px;font-size:0.75rem;">LM</div>
+                    <div style="flex:1;"><div style="font-weight:600;font-size:0.85rem;">Lilian Mutua</div><div style="font-size:0.75rem;color:var(--muted);">Physics · Secondary Level</div></div>
+                    <button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Tutor approved')">Approve</button>
+                    <button style="padding:0.3rem 0.6rem;font-size:0.75rem;background:transparent;border:1px solid var(--line);border-radius:5px;cursor:pointer;color:var(--red);" onclick="showToast('Tutor rejected')">Reject</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid var(--line);border-radius:8px;">
+                    <div class="avatar" style="background:#0284c7;width:36px;height:36px;font-size:0.75rem;">DO</div>
+                    <div style="flex:1;"><div style="font-weight:600;font-size:0.85rem;">Daniel Omondi</div><div style="font-size:0.75rem;color:var(--muted);">History · Secondary Level</div></div>
+                    <button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Tutor approved')">Approve</button>
+                    <button style="padding:0.3rem 0.6rem;font-size:0.75rem;background:transparent;border:1px solid var(--line);border-radius:5px;cursor:pointer;color:var(--red);" onclick="showToast('Tutor rejected')">Reject</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="tab-content" id="admin-users">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">All Users (1,128)</div>
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="text" placeholder="Search..." style="padding:0.4rem 0.8rem;border:1px solid var(--line);border-radius:6px;font-family:'Outfit',sans-serif;font-size:0.82rem;outline:none;"/>
+                <button class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">Export</button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#0f766e;width:30px;height:30px;font-size:0.7rem;">MW</div>George</div></td><td>Student</td><td>dit202435500@mylife.mku.ac.ke</td><td>Jan 2026</td><td><span class="pill pill-green">Active</span></td><td><button class="panel-action">View</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#1e3a5f;width:30px;height:30px;font-size:0.7rem;">JO</div>Agnes Wanjiku</div></td><td>Tutor</td><td>jodhiambo@tutors.edu.ke</td><td>Nov 2025</td><td><span class="pill pill-green">Active</span></td><td><button class="panel-action">View</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#7c3aed;width:30px;height:30px;font-size:0.7rem;">FM</div>Faith Muthoni</div></td><td>Tutor</td><td>fmuthoni@tutors.edu.ke</td><td>Oct 2025</td><td><span class="pill pill-green">Active</span></td><td><button class="panel-action">View</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#059669;width:30px;height:30px;font-size:0.7rem;">BK</div>Brian Kamau</div></td><td>Tutor</td><td>bkamau@tutors.edu.ke</td><td>Mar 2026</td><td><span class="pill pill-yellow">Pending</span></td><td><button class="panel-action">View</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#dc2626;width:30px;height:30px;font-size:0.7rem;">PO</div>Peter Otieno</div></td><td>Student</td><td>potieno@student.mku.ac.ke</td><td>Jan 2026</td><td><span class="pill pill-red">Suspended</span></td><td><button class="panel-action">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TUTORS -->
+        <div class="tab-content" id="admin-tutors">
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Tutor Management (86 Active)</div></div>
+            <table class="data-table">
+              <thead><tr><th>Tutor</th><th>Subject</th><th>Level</th><th>Students</th><th>Rating</th><th>Verification</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#1e3a5f;width:30px;height:30px;font-size:0.7rem;">JO</div>Agnes Wanjiku</div></td><td>Mathematics</td><td>Secondary</td><td>18</td><td><span class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9</td><td><span class="pill pill-green">Verified</span></td><td><button class="panel-action">Manage</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#7c3aed;width:30px;height:30px;font-size:0.7rem;">FM</div>Faith Muthoni</div></td><td>Biology</td><td>University</td><td>12</td><td><span class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.8</td><td><span class="pill pill-green">Verified</span></td><td><button class="panel-action">Manage</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#b45309;width:30px;height:30px;font-size:0.7rem;">AH</div>Amina Hassan</div></td><td>English</td><td>Primary</td><td>22</td><td><span class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9</td><td><span class="pill pill-green">Verified</span></td><td><button class="panel-action">Manage</button></td></tr>
+                <tr><td><div class="td-name"><div class="avatar" style="background:#059669;width:30px;height:30px;font-size:0.7rem;">BK</div>Brian Kamau</div></td><td>Chemistry</td><td>University</td><td>0</td><td>—</td><td><span class="pill pill-yellow">Pending</span></td><td><button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Tutor approved')">Approve</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SESSIONS ADMIN -->
+        <div class="tab-content" id="admin-sessions">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Today's Sessions</div><div class="kpi-value">74</div><div class="kpi-change up">12 ongoing now</div></div>
+            <div class="kpi-card"><div class="kpi-label">This Week</div><div class="kpi-value">496</div><div class="kpi-change up">+6% vs last week</div></div>
+            <div class="kpi-card"><div class="kpi-label">Completion Rate</div><div class="kpi-value">96%</div><div class="kpi-change up">Excellent</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Recent Sessions</div></div>
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Tutor</th><th>Subject</th><th>Date</th><th>Duration</th><th>Status</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>George</td><td>Agnes Wanjiku</td><td>Mathematics</td><td>14 Mar 2026</td><td>1 hr</td><td><span class="pill pill-green">Completed</span></td><td>KSh 500</td></tr>
+                <tr><td>Faith Muthoni</td><td>Kevin Njoroge</td><td>Biology</td><td>14 Mar 2026</td><td>1 hr</td><td><span class="pill pill-blue">Ongoing</span></td><td>KSh 700</td></tr>
+                <tr><td>Grace Wairimu</td><td>Amina Hassan</td><td>English</td><td>13 Mar 2026</td><td>45 min</td><td><span class="pill pill-green">Completed</span></td><td>KSh 400</td></tr>
+                <tr><td>Alex Otieno</td><td>Agnes Wanjiku</td><td>Mathematics</td><td>13 Mar 2026</td><td>1 hr</td><td><span class="pill pill-green">Completed</span></td><td>KSh 500</td></tr>
+                <tr><td>Peter Otieno</td><td>Faith Muthoni</td><td>Biology</td><td>12 Mar 2026</td><td>1 hr</td><td><span class="pill pill-red">Cancelled</span></td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PAYMENTS ADMIN -->
+        <div class="tab-content" id="admin-payments">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-label">Total Revenue (Mar)</div><div class="kpi-value">184,500</div><div class="kpi-change up">KSh</div></div>
+            <div class="kpi-card"><div class="kpi-label">Tutor Payouts</div><div class="kpi-value">147,600</div><div class="kpi-change" style="color:var(--muted);">80% of revenue</div></div>
+            <div class="kpi-card"><div class="kpi-label">Platform Fee</div><div class="kpi-value">36,900</div><div class="kpi-change up">20% commission</div></div>
+            <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-value">12,200</div><div class="kpi-change down">KSh unpaid</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Transaction Log</div><button class="panel-action" onclick="showToast('Report exported')">Export CSV</button></div>
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Student</th><th>Tutor</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>14 Mar 2026</td><td>George</td><td>Agnes Wanjiku</td><td>KSh 500</td><td>M-Pesa</td><td><span class="pill pill-green">Cleared</span></td></tr>
+                <tr><td>14 Mar 2026</td><td>George</td><td>Faith Muthoni</td><td>KSh 700</td><td>M-Pesa</td><td><span class="pill pill-green">Cleared</span></td></tr>
+                <tr><td>13 Mar 2026</td><td>Grace Wairimu</td><td>Amina Hassan</td><td>KSh 400</td><td>M-Pesa</td><td><span class="pill pill-yellow">Pending</span></td></tr>
+                <tr><td>12 Mar 2026</td><td>Alex Otieno</td><td>Agnes Wanjiku</td><td>KSh 500</td><td>M-Pesa</td><td><span class="pill pill-green">Cleared</span></td></tr>
+                <tr><td>12 Mar 2026</td><td>Kevin Njoroge</td><td>Brian Kamau</td><td>KSh 750</td><td>M-Pesa</td><td><span class="pill pill-red">Failed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="tab-content" id="admin-reports">
+          <div class="dash-grid-3">
+            <div class="panel" style="cursor:pointer;" onclick="showToast('Generating session report...')">
+              <div class="panel-body" style="text-align:center;padding:2rem;">
+                <div style="width:48px;height:48px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+                  <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:2;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Session Report</div>
+                <div style="font-size:0.78rem;color:var(--muted);">All sessions, attendance and outcomes</div>
+              </div>
+            </div>
+            <div class="panel" style="cursor:pointer;" onclick="showToast('Generating payment report...')">
+              <div class="panel-body" style="text-align:center;padding:2rem;">
+                <div style="width:48px;height:48px;background:#fef9c3;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+                  <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:var(--amber);fill:none;stroke-width:2;"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
+                <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Payment Report</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Revenue, payouts and M-Pesa records</div>
+              </div>
+            </div>
+            <div class="panel" style="cursor:pointer;" onclick="showToast('Generating user report...')">
+              <div class="panel-body" style="text-align:center;padding:2rem;">
+                <div style="width:48px;height:48px;background:#ede9fe;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+                  <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:#7c3aed;fill:none;stroke-width:2;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">User Report</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Students, tutors and registration data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISPUTES -->
+        <div class="tab-content" id="admin-disputes">
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Open Disputes (4)</div></div>
+            <table class="data-table">
+              <thead><tr><th>Ref</th><th>Student</th><th>Tutor</th><th>Issue</th><th>Opened</th><th>Priority</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>#D-0041</td><td>Peter Otieno</td><td>Faith Muthoni</td><td>Session cancelled without refund</td><td>12 Mar 2026</td><td><span class="pill pill-red">High</span></td><td><button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Dispute resolved')">Resolve</button></td></tr>
+                <tr><td>#D-0040</td><td>Grace Wairimu</td><td>Agnes Wanjiku</td><td>Tutor was 30 min late to session</td><td>11 Mar 2026</td><td><span class="pill pill-yellow">Medium</span></td><td><button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Dispute resolved')">Resolve</button></td></tr>
+                <tr><td>#D-0039</td><td>Alex Otieno</td><td>Brian Kamau</td><td>Payment processed but session not held</td><td>10 Mar 2026</td><td><span class="pill pill-red">High</span></td><td><button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Dispute resolved')">Resolve</button></td></tr>
+                <tr><td>#D-0038</td><td>Kevin Njoroge</td><td>Amina Hassan</td><td>Wrong subject content delivered</td><td>09 Mar 2026</td><td><span class="pill pill-gray">Low</span></td><td><button class="btn btn-primary" style="padding:0.3rem 0.8rem;font-size:0.75rem;" onclick="showToast('Dispute resolved')">Resolve</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOOK MODAL ═══ -->
+<div class="overlay" id="book-modal">
+  <div class="modal-box">
+    <h3>Book a Session</h3>
+    <p>Fill in your details to confirm and pay via M-Pesa.</p>
+    <div class="form-row">
+      <div class="form-group"><label>Your Name</label><input type="text" value="George"/></div>
+      <div class="form-group"><label>Phone (M-Pesa)</label><input type="tel" placeholder="0712 345 678"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Tutor</label><select><option>Agnes Wanjiku — Maths</option><option>Faith Muthoni — Biology</option><option>Amina Hassan — English</option></select></div>
+      <div class="form-group"><label>Date</label><input type="date"/></div>
+    </div>
+    <div class="form-group"><label>Time Slot</label><select><option>08:00 AM – 09:00 AM</option><option>10:00 AM – 11:00 AM</option><option>02:00 PM – 03:00 PM</option><option>05:00 PM – 06:00 PM</option></select></div>
+    <div class="form-group"><label>Notes</label><textarea rows="2" placeholder="Any specific topics to cover..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('book-modal')" style="color:var(--muted);">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('book-modal');showToast('Booking confirmed. M-Pesa prompt sent.')">Confirm & Pay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AVAILABILITY MODAL ═══ -->
+<div class="overlay" id="avail-modal">
+  <div class="modal-box">
+    <h3>Set Availability</h3>
+    <p>Define the days and hours when you are available to take sessions.</p>
+    <div class="form-group"><label>Available Days</label><select><option>Monday – Friday</option><option>Monday, Wednesday, Friday</option><option>Weekends Only</option><option>Custom</option></select></div>
+    <div class="form-row">
+      <div class="form-group"><label>From</label><input type="time" value="08:00"/></div>
+      <div class="form-group"><label>To</label><input type="time" value="18:00"/></div>
+    </div>
+    <div class="form-group"><label>Session Mode</label><select><option>Online Only</option><option>In-Person Only</option><option>Both Online &amp; In-Person</option></select></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('avail-modal')" style="color:var(--muted);">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('avail-modal');showToast('Availability updated')">Save Availability</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="./main.js"></script>
+</body>
+</html>
