@@ -1,8 +1,8 @@
 
 const tutorData = [
-  { name:"George Okumu", subject:"Mathematics", level:"Secondary", rating:4.9, sessions:312, price:"KSh 500/hr", color:"#1e3a5f", initials:"JO" },
-  { name:"Agnes Wanjiku",   subject:"Biology",     level:"University", rating:4.8, sessions:198, price:"KSh 700/hr", color:"#7c3aed", initials:"FM" },
-  { name:"George Wanjiku",   subject:"Physics",     level:"Secondary", rating:4.7, sessions:245, price:"KSh 600/hr", color:"#dc2626", initials:"KN" },
+  { name:"George Okumu", subject:"Computer Science", rating:4.9, sessions:312, price:"KSh 500/hr", color:"#1e3a5f", initials:"JO" },
+  { name:"Agnes Wanjiku",   subject:"Statistics", rating:4.8, sessions:198, price:"KSh 700/hr", color:"#7c3aed", initials:"FM" },
+  { name:"George Wanjiku",   subject:"Electronics", rating:4.7, sessions:245, price:"KSh 600/hr", color:"#dc2626", initials:"KN" },
 ];
 
 function showView(id) {
@@ -33,7 +33,7 @@ function renderMiniTutors(list) {
         <div class="avatar" style="background:${t.color};">${t.initials}</div>
         <div class="mini-tutor-info">
           <div class="mini-tutor-name">${t.name}</div>
-          <div class="mini-tutor-sub">${t.subject} · ${t.level} <span class="rating-stars">&#9733;</span> ${t.rating}</div>
+          <div class="mini-tutor-sub">${t.subject} <span class="rating-stars">&#9733;</span> ${t.rating}</div>
         </div>
         <div class="mini-tutor-price">${t.price}</div>
       </div>`;
@@ -42,10 +42,8 @@ function renderMiniTutors(list) {
 
 function filterHero() {
   const q = document.getElementById('heroSearch').value.toLowerCase();
-  const lvl = document.getElementById('heroLevel').value;
   renderMiniTutors(tutorData.filter(t =>
-    (t.subject.toLowerCase().includes(q) || t.name.toLowerCase().includes(q)) &&
-    (lvl === '' || t.level === lvl)
+    (t.subject.toLowerCase().includes(q) || t.name.toLowerCase().includes(q))
   ));
 }
 
@@ -61,7 +59,7 @@ function renderStuTutors(list) {
           <div class="avatar" style="background:${t.color};width:46px;height:46px;">${t.initials}</div>
           <div>
             <div style="font-weight:700;font-size:0.92rem;">${t.name}</div>
-            <div style="font-size:0.78rem;color:var(--teal);font-weight:600;">${t.subject} · ${t.level}</div>
+            <div style="font-size:0.78rem;color:var(--teal);font-weight:600;">${t.subject}</div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);margin-bottom:0.9rem;">

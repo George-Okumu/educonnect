@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>EduConnect. Online Tutor Management System</title>
-<meta name="description" content="Kenya EduConnect - MT. Kenya University">
+<title>MT. Kenya University Online Tutor Management System</title>
+<meta name="description" content="MT. Kenya University Online Tutor Management System">
 <meta name="author" content="Agnes Wanjiku">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="index.css">
@@ -13,7 +13,7 @@
 
 <div id="landing" class="view active">
   <nav class="landing-nav">
-    <div class="logo">Edu<span>Connect</span></div>
+    <div class="logo">MT. <span>Kenya University</span></div>
     <ul>
       <li><a href="#portal">Find Tutors</a></li>
       <li><a href="#">Subjects</a></li>
@@ -27,8 +27,8 @@
 
   <div class="hero">
     <div>
-      <div class="hero-eyebrow">Online Tutor Management System</div>
-      <h1>Connect with <em>Verified</em> Tutors. Learn Smarter.</h1>
+      <div class="hero-eyebrow">MT. Kenya University Tutor Management System</div>
+      <h1>Connect with Verified MT. Kenya University Tutors. Learn Smarter.</h1>
       <p class="hero-desc">A centralized platform for students, tutors, and administrators. Book sessions, track progress, and pay securely via M-Pesa.</p>
       <div class="hero-btns">
         <button class="btn btn-primary" style="padding:0.8rem 2rem;font-size:0.95rem;" onclick="showView('student-dash')">Student Portal</button>
@@ -38,13 +38,7 @@
     <div class="hero-right">
       <h3>Find a Tutor</h3>
       <div class="search-row">
-        <input type="text" id="heroSearch" placeholder="Subject or tutor name..."/>
-        <select id="heroLevel">
-          <option value="">All Levels</option>
-          <option>Primary</option>
-          <option>Secondary</option>
-          <option>University</option>
-        </select>
+        <input type="text" id="heroSearch" placeholder="Tutor name..."/>
         <button onclick="filterHero()">Search</button>
       </div>
       <div class="mini-tutor-list" id="heroList"></div>
@@ -81,7 +75,7 @@
       </div>
       <div class="feature-card">
         <h3>M-Pesa Integration</h3>
-        <p>Pay for sessions securely and instantly via M-Pesa — no foreign cards needed.</p>
+        <p>Pay for sessions securely and instantly via M-Pesa, no foreign cards needed.</p>
       </div>
       <div class="feature-card">
         <h3>Admin Controls</h3>
@@ -118,7 +112,7 @@
   </div>
 
   <footer style="background:var(--dark);color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.8rem;">
-    <span style="color:white;font-weight:600;">EduConnect</span>, Online Tutor Management System &nbsp;·&nbsp; Mount Kenya University &nbsp;·&nbsp; DIT/2024/35500
+    <span style="color:white;font-weight:600;">MT. Kenya University</span>, Online Tutor Management System &nbsp;·&nbsp; Mount Kenya University &nbsp;·&nbsp;
   </footer>
 </div>
 
@@ -126,7 +120,6 @@
 <div id="student-dash" class="view">
   <div class="dash-wrap">
     <aside class="sidebar">
-      <div class="sidebar-logo">Edu<span>Connect</span></div>
       <div class="sidebar-role">Student Portal</div>
       <div class="sidebar-section">Main</div>
       <div class="sidebar-item active" onclick="setActive(this,'student-overview')">
@@ -478,7 +471,7 @@
 <div id="tutor-dash" class="view">
   <div class="dash-wrap">
     <aside class="sidebar">
-      <div class="sidebar-logo">Edu<span>Connect</span></div>
+      <div class="sidebar-logo">MT.<span>Kenya University</span></div>
       <div class="sidebar-role">Tutor Portal</div>
       <div class="sidebar-section">Main</div>
       <div class="sidebar-item active" onclick="setActive(this,'tutor-overview')">
@@ -682,7 +675,6 @@
 <div id="admin-dash" class="view">
   <div class="dash-wrap">
     <aside class="sidebar">
-      <div class="sidebar-logo">Edu<span>Connect</span></div>
       <div class="sidebar-role">Admin Portal</div>
       <div class="sidebar-section">Main</div>
       <div class="sidebar-item active" onclick="setActive(this,'admin-overview')">
