@@ -133,12 +133,7 @@ CREATE TABLE availability (
 -- ============================================================
 -- SEED DATA
 -- ============================================================
-
--- All demo users share the password: password
--- Hash generated with: password_hash('password', PASSWORD_DEFAULT)
--- Run this PHP snippet to regenerate: echo password_hash('password', PASSWORD_DEFAULT);
--- The hash below is a valid BCrypt hash of the word  "password"
-SET @pw = '$2y$10$TKh8H1.PfbuNIBVBjaTBbOP/fMYXvBD7.XLKqIBMkLIQzn0U9G0Tm';
+SET @pw = '$2a$12$y4.hOmLE2eOkv.S4bUCxj.V78H0HjkHTj3XMNUZRP74srAh7M6k2K';
 
 -- Admin user
 INSERT INTO users (full_name, email, phone, password, role, avatar_color, status) VALUES
